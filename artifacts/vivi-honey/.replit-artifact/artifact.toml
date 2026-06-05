@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "VIVI Honey"
+version = "1.0.0"
+id = "artifacts/vivi-honey"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19584
+
+[services.development]
+run = "pnpm --filter @workspace/vivi-honey run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vivi-honey", "run", "build" ]
+publicDir = "artifacts/vivi-honey/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19584"
+BASE_PATH = "/"
