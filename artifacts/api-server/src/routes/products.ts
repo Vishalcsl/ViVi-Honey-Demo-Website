@@ -9,9 +9,13 @@ import {
 
 const router: IRouter = Router();
 
+function coerceProduct(p: typeof productsTable.$inferSelect) {
+  return { ...p, price: parseFloat(String(p.price)) };
+}
+
 router.get("/products", async (_req, res): Promise<void> => {
   const products = await db.select().from(productsTable).orderBy(productsTable.id);
-  res.json(ListProductsResponse.parse(products));
+  res.json(ListProductsResponse.parse(products.map(coerceProduct)));
 });
 
 router.get("/products/:id", async (req, res): Promise<void> => {
@@ -32,7 +36,7 @@ router.get("/products/:id", async (req, res): Promise<void> => {
     return;
   }
 
-  res.json(GetProductResponse.parse(product));
+  res.json(GetProductResponse.parse(coerceProduct(product)));
 });
 
 export default router;
